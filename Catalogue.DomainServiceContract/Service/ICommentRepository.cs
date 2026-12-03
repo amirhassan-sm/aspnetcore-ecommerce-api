@@ -12,6 +12,8 @@ namespace Catalogue.DomainServiceContract.Service
     {
 
        Task<IReadOnlyList<Comment>> GetCommentsByProductIdAsync(int productId);
+        Task<bool> CommentHasChild(int commentId);
+        
 
     }
 }

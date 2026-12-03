@@ -25,6 +25,11 @@ namespace Infrastracture.Catalogue.EF.Persistance.Repositories
             return model.CommentId;
         }
 
+        public async Task<bool> CommentHasChild(int commentId)
+        {
+            return await db.comments.AnyAsync(x=>x.ParentCommentId == commentId);
+        }
+
         public async Task<Comment?> Get(int id)
         {
             return await db.comments.FindAsync(id);
